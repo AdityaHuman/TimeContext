@@ -1,0 +1,119 @@
+/* ============================================================
+   TimeContext — Chip Styles
+   ============================================================ */
+
+/* ── Watch page chip ──────────────────────────────────────────
+   Styled like a native YouTube tag chip.
+   ─────────────────────────────────────────────────────────── */
+.timecontext-details {
+  display: inline-flex;
+  align-items: center;
+  /* CSS-5: vertical-align has no effect on inline-flex; removed */
+  margin-left: 12px;
+  height: 36px;
+  border-radius: 18px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--yt-spec-text-primary, #fff);
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  user-select: none;
+  cursor: default;      /* CSS-4: chip is display-only, not interactive */
+  border: none;
+  box-sizing: border-box;
+  padding: 0 16px;
+  transition: background-color 0.2s ease;
+}
+
+/* Light theme: YouTube sets no [dark] attribute on <html> */
+html:not([dark]) .timecontext-details {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: var(--yt-spec-text-primary, #0f0f0f);
+}
+
+/* Hover — watch page (dark theme default) */
+.timecontext-details:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+html:not([dark]) .timecontext-details:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* CSS-2: prefers-color-scheme fallback for users running OS-level dark mode
+   without YouTube's own [dark] attribute (e.g. third-party dark-mode extensions). */
+@media (prefers-color-scheme: light) {
+  .timecontext-details {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: var(--yt-spec-text-primary, #0f0f0f);
+  }
+
+  .timecontext-details:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+  }
+}
+
+
+/* ── Shorts overlay chip ──────────────────────────────────────
+   Positioned above the active channel bar inside the reel player.
+   Stays dark in both themes for contrast over the running video.
+   ─────────────────────────────────────────────────────────── */
+ytd-reel-video-renderer #timecontext-chip,
+ytd-reel-player-overlay-renderer #timecontext-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 12px 0;
+  padding: 6px 12px;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  width: fit-content;
+  height: auto;
+  min-height: 28px;
+  box-sizing: border-box;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  cursor: default;      /* CSS-4: display-only */
+  transition: background-color 0.2s ease;
+}
+
+/* CSS-3: Hover state for Shorts overlay (consistent with watch page chip) */
+ytd-reel-video-renderer #timecontext-chip:hover,
+ytd-reel-player-overlay-renderer #timecontext-chip:hover {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+/* Light theme: overlay stays dark for readability over video */
+html:not([dark]) ytd-reel-video-renderer #timecontext-chip,
+html:not([dark]) ytd-reel-player-overlay-renderer #timecontext-chip {
+  background: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+}
+
+html:not([dark]) ytd-reel-video-renderer #timecontext-chip:hover,
+html:not([dark]) ytd-reel-player-overlay-renderer #timecontext-chip:hover {
+  background: rgba(0, 0, 0, 0.80);
+}
+
+
+/* ── YouTube internal layout fixups ───────────────────────────
+   CSS-1: WARNING — these selectors target YouTube's own internal
+   class names and may silently break if YouTube updates its DOM.
+   They prevent layout collapse when the chip is inserted next to
+   the video owner/date row. Revisit if layout regresses.
+   ─────────────────────────────────────────────────────────── */
+span.date.style-scope.ytd-video-secondary-info-renderer {
+  width: max-content;
+  display: inline-block;
+}
+
+div#upload-info.style-scope.ytd-video-owner-renderer {
+  display: inline-block;
+  margin-top: 8px;
+}

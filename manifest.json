@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "TimeContext",
+  "version": "3.0.0",
+  "author": "Aditya",
+  "description": "Shows the exact upload date and time on every YouTube video and Shorts page, down to the minute.",
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "TimeContext"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "host_permissions": [
+    "https://*.youtube.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.youtube.com/*"
+      ],
+      "js": [
+        "content/utils.js",
+        "content/api.js",
+        "content/ui.js",
+        "content/observer.js",
+        "content/main.js"
+      ],
+      "css": [
+        "styles/style.css"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    }
+  ]
+}
