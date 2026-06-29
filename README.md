@@ -14,10 +14,9 @@ Shows the exact upload date and time on every YouTube video and Shorts page, dow
 
 ## Installation
 
-1. Download the extension from the [Chrome Web Store](#) or load it unpacked:
-2. Open `chrome://extensions`
-3. Enable **Developer mode**
-4. Click **Load unpacked** and select the `TimeContext` folder
+1. Open `chrome://extensions`
+2. Enable **Developer mode**
+3. Click **Load unpacked** and select the `TimeContext` folder
 
 ## Usage
 
